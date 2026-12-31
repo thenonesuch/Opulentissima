@@ -1,0 +1,12 @@
+carapace-bin
+f43-backgrounds
+glava
+gruvbox-plus-icon-theme
+hidamari
+netflix
+nitrogen
+pay-respects
+postgres-language-server-bin
+ubuntu-wallpapers
+whatsie
+zoo
