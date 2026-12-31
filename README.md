@@ -17,26 +17,20 @@
 
 ---
 
-## 📜 Pray Tell, What Is This Contraption?
+## 📜 What Is This?
 
-This, dear visitor, is a **bspwm** desktop for Arch Linux, assembled over many sleepless evenings and seasoned with four interchangeable themes. A single command alters the entire countenance of the machine: window borders, bar, launcher, notifications, terminal, browser, icons, and even the humble cursor, which previously answered to the name *Danheng* for reasons nobody shall discuss.
+A bspwm desktop for Arch Linux with four interchangeable themes. One command repaints everything at once: window borders, bar, launcher, notifications, terminal, browser, GTK, icons, and cursor. No stragglers, no mismatched socks.
 
-It is, in short, a tiling window manager wearing a tailored suit. Every window knows its place. Every colour has been argued over. Every script speaks Victorian English whilst insulting thee, gently, for thy own motivation.
+Built for:
 
-## 🎩 For Whom Is This Finery Intended?
+- **🛡️ Cybersecurity** — BlackArch is set up automatically, the whole arsenal one `pacman -S` away, and the desktop stays light enough to leave every cycle to your tools.
+- **💻 Programming** — Neovim, Kitty, Ghostty, and qutebrowser, all themed to match. Zoxide, McFly, Carapace, and Starship in the shell.
+- **🪞 Dandies** — people who think a desktop, like a waistcoat, should change with the season.
+- **🐧 Arch enjoyers** — who reinstall for sport and are tired of rebuilding the same rice by hand.
 
-For **everyone**, technically. The installer asks one question concerning thy graphics card and thereafter conducts the affair like a competent valet.
+Just want a desktop that works and looks good doing it? Also welcome. No gatekeeping, just better dressed.
 
-Yet let us be candid regarding who shall feel most at home:
-
-- **🛡️ The cybersecurity practitioner**, for BlackArch is annexed automatically, its entire arsenal a mere `pacman -S` away, whilst the desktop remains light enough to surrender every last cycle to thy tools.
-- **💻 The programmer**, for Neovim, Kitty, Ghostty, and qutebrowser arrive pre-dressed in matching themes; the shell is armed with Zoxide, McFly, Carapace, and Starship; and the typography includes every Nerd Font worth naming.
-- **🪞 The dandy**, who believes a desktop, much like a waistcoat, ought to change with the season and be judged by strangers.
-- **🐧 The Arch enjoyer**, who reinstalls for sport and has grown weary of rebuilding the same rice by hand like a medieval peasant.
-
-Should thou merely desire a desktop that works, and looks devastating whilst doing so, thou art equally welcome. We are not gatekeepers. We are merely better dressed.
-
-## 🌿 The Four Seasons of This Wardrobe
+## 🌿 The Four Themes
 
 | 🎨 Theme | 🕯️ Character | 🖼️ Icons | 🖱️ Cursor |
 | --- | --- | --- | --- |
@@ -45,19 +39,20 @@ Should thou merely desire a desktop that works, and looks devastating whilst doi
 | **Everblush** | A blush that never fades | BeautyLine | everblush |
 | **Rubescent** | Reddening, dramatically | rubescent-i | rubescent |
 
-Changing theme repainteth everything at once: bspwm borders, bar, rofi, dunst, Kitty, Ghostty, qutebrowser, GTK, icons, and cursor.
+```bash
+~/.config/themes/picker.sh             # rofi picker, with previews
+~/.config/themes/switch.sh apricity    # direct, for the decisive
+```
 
-No stragglers. No mismatched socks.
+## 🖼️ Screenshots
 
-## 🖼️ A Glimpse, Before Thou Committest
-
-| 🎨 The Theme Picker | 🌆 The Wallpaper Picker |
+| 🎨 Theme Picker | 🌆 Wallpaper Picker |
 | --- | --- |
 | ![Theme widget](asset/theme-widget.png) | ![Wallpaper widget](asset/walpapper-widget.png) |
 
-*Yes, the widgets match the theme as well. We checked. Twice.*
+*Yes, the widgets match the theme too. We checked. Twice.*
 
-And the launcher, dressed for the occasion. This is but **one** of the four: rubescent, the reddening one. The other three maintain wardrobes of their own.
+The launcher, rubescent edition. The other three themes have their own.
 
 <div align="center">
 
@@ -65,7 +60,7 @@ And the launcher, dressed for the occasion. This is but **one** of the four: rub
 
 </div>
 
-And for the cybersecurity practitioner in the audience, the BlackArch menu: an entire arsenal concealed behind one elegant little launcher. Hundreds of tools, and not a moment of terminal archaeology.
+The BlackArch menu: hundreds of tools behind one launcher, no terminal archaeology required.
 
 <div align="center">
 
@@ -73,35 +68,33 @@ And for the cybersecurity practitioner in the audience, the BlackArch menu: an e
 
 </div>
 
-## 🧰 The Court and Its Servants
+## 🧰 What's Inside
 
 | 🏰 Department | 👑 Servants |
 | --- | --- |
 | **Window management** | bspwm, sxhkd, picom, jgmenu, xsettingsd |
-| **Launcher and proclamations** | rofi, dunst |
-| **Terminal and browser** | kitty, ghostty, qutebrowser, neovim |
-| **Shell entourage** | starship, eza, zoxide, mcfly, thefuck, carapace, pay-respects, yazi, fastfetch, htop |
-| **Files and media** | thunar, udiskie, file-roller, tumbler, nsxiv, mpv, pavucontrol |
-| **Clipboard and screenshots** | clipcat, maim, xclip, xsel |
-| **Typography** | JetBrains Mono, Fira Code, Cascadia, Iosevka, and kin, all Nerd; Noto CJK, Source Han, IPA, and WQY for Chinese, Japanese, and Korean; Libertinus and STIX for the scholars |
-| **Repositories** | Chaotic-AUR and BlackArch, annexed automatically |
-| **AUR butlers** | paru and yay, installed from Chaotic like civilised folk |
-| **Wallpapers** | 500 anime pieces from Wallhaven's monthly toplist, fetched fresh |
+| **Launcher & notifications** | rofi, dunst |
+| **Terminal & browser** | kitty, ghostty, qutebrowser, neovim |
+| **Shell** | starship, eza, zoxide, mcfly, thefuck, carapace, pay-respects, yazi, fastfetch, htop |
+| **Files & media** | thunar, udiskie, file-roller, tumbler, nsxiv, mpv, pavucontrol |
+| **Clipboard & screenshots** | clipcat, maim, xclip, xsel |
+| **Fonts** | JetBrains Mono, Fira Code, Cascadia, Iosevka (all Nerd); Noto CJK, Source Han, IPA, WQY; Libertinus, STIX |
+| **Repositories** | Chaotic-AUR and BlackArch, added automatically |
+| **AUR helpers** | paru and yay, from Chaotic |
+| **Wallpapers** | 500 anime wallpapers from Wallhaven's monthly toplist |
 
-## 🗂️ Anatomy of the Estate
+## 🗂️ Repo Layout
 
-Nothing exotic. Merely well kept.
+1. **Config/** — everything that goes to `~/.config`
+2. **Home/** — `.bashrc`, `.xinitrc`, `.Xresources`, and friends
+3. **Local/share/** — icons, including the 621-piece viridescent-i
+4. **asset/** — screenshots for this README
+5. **install.sh** — the installer. Sarcastic, tireless, Victorian.
+6. **README.md** — you're reading it. Good taste.
 
-1. **Config/** — everything destined for `~/.config`: bspwm, themes, kitty, qutebrowser, rofi, dunst, picom, sxhkd, and friends.
-2. **Home/** — `.bashrc`, `.xinitrc`, `.Xresources`, and kin.
-3. **Local/share/** — the icons, including the 621-piece viridescent-i.
-4. **asset/** — portraits of the widgets, for thy viewing pleasure.
-5. **install.sh** — the valet: sarcastic, tireless, Victorian.
-6. **README.md** — thou art reading it. Splendid taste.
+## 👑 Installation
 
-## 👑 Installation, for the Brave
-
-Prerequisites: a fresh Arch Linux, an internet connection, and the courage to watch a terminal scroll for a while.
+You need a fresh Arch Linux and an internet connection.
 
 ```bash
 git clone https://github.com/thenonesuch/Bspwm.git
@@ -109,64 +102,53 @@ cd Bspwm
 ./install.sh --packages rubescent
 ```
 
-That single command shall, in order:
+What it does, in order:
 
-1. 🔐 Demand thy sudo password, politely, once, and keep it warm thereafter.
-2. 🏰 Annex Chaotic-AUR and BlackArch into `/etc/pacman.conf`.
-3. 🦜 Install paru and yay, thy AUR butlers.
-4. 🎮 Ask which graphics card thou ownest: `1` NVIDIA 580xx, `2` Intel, `3` AMD, combinable with commas such as `1,2` or `1,2,3`, for hybrid machines and the chronically indecisive.
-5. 🐧 Detect thy kernel, be it `linux`, `linux-zen`, `linux-lts`, `linux-hardened`, or `linux-rt`, and install the matching headers before any DKMS driver dares to build.
-6. 📦 Install every package one by one, announced like guests at a ball, with `--needed --noconfirm`, skipping whatever thou already ownest.
-7. 🦜 Fetch the AUR packages through paru, as nature intended.
-8. 🗄️ Back up thy old configs into a timestamped folder. We are not barbarians.
-9. 📂 Copy all configs verbosely with `cp -rv`. Yes, including all 621 icons. Enjoy the scroll; thou asked for this.
-10. 🔑 Grant executable permissions and forge the necessary symlinks.
-11. 🎨 Apply thy chosen theme, cursor and icons included.
-12. 🖼️ Fetch 500 anime wallpapers from Wallhaven into `~/Pictures/Wallpapers`.
+1. 🔐 Asks for your sudo password once and keeps it warm.
+2. 🏰 Adds Chaotic-AUR and BlackArch to `/etc/pacman.conf`.
+3. 🦜 Installs paru and yay.
+4. 🎮 Asks about your GPU: `1` NVIDIA 580xx, `2` Intel, `3` AMD. Combine with commas (`1,2`) for hybrid setups.
+5. 🐧 Detects your kernel (`linux`, `linux-zen`, `linux-lts`, `linux-hardened`, `linux-rt`) and installs matching headers before any DKMS driver builds.
+6. 📦 Installs packages one by one with `--needed --noconfirm`, skipping what you already have.
+7. 🦜 Installs AUR packages through paru.
+8. 🗄️ Backs up your old configs to a timestamped folder. We're not barbarians.
+9. 📂 Copies all configs with `cp -rv`. Yes, all 621 icons. Enjoy the scroll.
+10. 🔑 Sets executable permissions and creates symlinks.
+11. 🎨 Applies your chosen theme, icons and cursor included.
+12. 🖼️ Downloads 500 wallpapers to `~/Pictures/Wallpapers`.
 
-> 💀 **Should anything fail**, the installer performs `pacman -Syy` and tries again. Forever. Mirror down, database corrupted, connection severed: it persists. Ctrl+C is thy only escape, and it shall judge thee for it.
+> 💀 **If something fails**, the installer runs `pacman -Syy` and retries. Forever. Mirror down, database corrupted, connection dead: it persists. Ctrl+C is your only escape, and it will judge you for it.
 
-Merely wish to refresh configs and wallpapers, without packages? Simply:
+Just refreshing configs and wallpapers, no packages:
 
 ```bash
 ./install.sh everblush
 ```
 
-## 🎨 Changing Themes, as One Changes Gloves
+## ❓ FAQ
 
-```bash
-~/.config/themes/picker.sh             # the fancy rofi picker, with portraits
-~/.config/themes/switch.sh apricity    # direct, for the decisive
-```
-
-## ❓ Frequently Posed Inquiries
-
-**Must I use Arch?**  
+**Must I use Arch?**
 Yes. This is a tailored suit, not a poncho.
 
-**What if my GPU is both Intel and NVIDIA?**  
-Answer `1,2` at the prompt, like the hybrid gentleman thou art.
+**My GPU is both Intel and NVIDIA?**
+Answer `1,2` at the prompt.
 
-**What if the installer appears stuck, retrying?**  
-It is not stuck. It is devoted. Examine thy connection, or press Ctrl+C, remedy the offending package, and run it again. Everything already installed shall be skipped, and wallpapers already fetched shall be kept.
+**The installer looks stuck, retrying?**
+It's not stuck, it's devoted. Check your connection, or Ctrl+C, fix the offending package, and run it again. Installed packages and downloaded wallpapers are kept.
 
-**Why does the installer speak like that?**  
-Because a progress bar is forgettable, whereas being politely mocked by a Victorian valet for twenty minutes is an experience. Thou wilt watch. That is rather the point.
+**Why does the installer talk like that?**
+A progress bar is forgettable. Being politely mocked by a Victorian valet for twenty minutes is an experience. You'll watch. That's the point.
 
-**Where did Hidamari go?**  
-It errored. It has been dismissed from the household. We do not speak of it.
+**Where did Hidamari go?**
+It errored. It has been dismissed. We don't talk about it.
 
-## 🕯️ A Final Word
+## 🕯️ Final Word
 
-This repository is not finished, nor shall it ever truly be. Like a garden kept by a gentleman with too much taste and too little restraint, it grows more beautiful with every passing season: a colour refined here, a script sharpened there, a widget re-dressed because Tuesday demanded it.
+This repo is never finished. A colour refined here, a script sharpened there, a widget re-dressed because Tuesday demanded it. Come back in a month and it'll be handsomer. Come back in a year and it may be unrecognisable, but somehow more itself.
 
-What thou seest today is merely its current portrait. Return in a month and it shall be handsomer. Return in a year and it may be unrecognisable, yet somehow more itself than ever. Such is the nature of a rice, and of its keeper.
+Fork it. Wear it. Make it yours.
 
-Fork it. Wear it. Make it thine. And should thou return to find it lovelier than thou left it, do not be surprised.
-
-That was always the plan.
-
-*Installed with contempt for thy time, and love for thy desktop.* 🎩
+*Installed with contempt for your time, and love for your desktop.* 🎩
 
 <div align="center">
 
