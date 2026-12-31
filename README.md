@@ -1,17 +1,17 @@
 <div align="center">
 
-# 🎩 BSPWM
+# 🎩 Opulentissima
 
 ## *As Curated by a Gentleman of Questionable Sanity*
 
 ### Four themes. Five hundred wallpapers. One installer with absolutely no patience for failure.
 
-[Arch](https://img.shields.io/badge/Arch-Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
-[BSPWM](https://img.shields.io/badge/Window%20Manager-BSPWM-2E3440?style=for-the-badge)
-[Shell](https://img.shields.io/badge/Shell-Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
-[Dandy](https://img.shields.io/badge/Dandy-Excessively%20So-C9A227?style=for-the-badge)
+![Arch](https://img.shields.io/badge/Arch-Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
+![BSPWM](https://img.shields.io/badge/Window%20Manager-BSPWM-2E3440?style=for-the-badge)
+![Shell](https://img.shields.io/badge/Shell-Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![Dandy](https://img.shields.io/badge/Dandy-Excessively%20So-C9A227?style=for-the-badge)
 
-*A dandyish desktop for the modern dandy: impeccably dressed, faintly sarcastic, and considerably faster than thou.*
+*A bspwm rice that dresses well, judges you quietly, and still loads faster than your excuses.*
 
 </div>
 
