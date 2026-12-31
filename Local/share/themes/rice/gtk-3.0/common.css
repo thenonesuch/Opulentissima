@@ -1,0 +1,169 @@
+* {
+    -GtkScrollbar-has-backward-stepper: false;
+    -GtkScrollbar-has-forward-stepper: false;
+    outline-color: alpha(@accent, 0.5);
+}
+
+window, dialog, .background {
+    background-color: @bg;
+    color: @fg;
+}
+
+headerbar, .titlebar {
+    background-color: @bg_alt;
+    color: @fg;
+    border-bottom: 1px solid @active;
+    padding: 6px;
+}
+
+button {
+    background-color: @bg_alt;
+    color: @fg;
+    border: 1px solid @active;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+
+button:hover {
+    background-color: @hover;
+    border-color: @accent;
+}
+
+button:active, button:checked {
+    background-color: @active;
+    border-color: @accent;
+    color: @fg;
+}
+
+entry, spinbutton, combobox button {
+    background-color: @bg_alt;
+    color: @fg;
+    border: 1px solid @active;
+    border-radius: 8px;
+    padding: 6px 10px;
+    caret-color: @accent;
+}
+
+entry:focus {
+    border-color: @accent;
+}
+
+entry selection, textview selection, label selection {
+    background-color: @accent;
+    color: @bg;
+}
+
+treeview, list, iconview {
+    background-color: @bg;
+    color: @fg;
+}
+
+treeview:selected, list row:selected, iconview:selected {
+    background-color: @active;
+    color: @fg;
+}
+
+treeview:hover, list row:hover {
+    background-color: @hover;
+}
+
+.sidebar, placessidebar, stacksidebar {
+    background-color: @bg_alt;
+    color: @fg;
+    border-right: 1px solid @active;
+}
+
+.sidebar row:selected, placessidebar row:selected {
+    background-color: @active;
+    border-left: 3px solid @accent;
+}
+
+menu, popover, .menu {
+    background-color: @bg_alt;
+    color: @fg;
+    border: 1px solid @active;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+menuitem:hover, modelbutton:hover {
+    background-color: @hover;
+    border-radius: 6px;
+}
+
+notebook > header {
+    background-color: @bg_alt;
+    border-bottom: 1px solid @active;
+}
+
+notebook tab {
+    background-color: transparent;
+    color: alpha(@fg, 0.6);
+    padding: 6px 14px;
+    border-radius: 8px 8px 0 0;
+}
+
+notebook tab:checked {
+    background-color: @active;
+    color: @fg;
+    box-shadow: inset 0 -2px @accent;
+}
+
+scrollbar {
+    background-color: transparent;
+}
+
+scrollbar slider {
+    background-color: @active;
+    border-radius: 10px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background-color: @accent;
+}
+
+check, radio {
+    background-color: @bg_alt;
+    border: 1px solid @active;
+    color: @accent;
+}
+
+check:checked, radio:checked {
+    background-color: @accent;
+    color: @bg;
+}
+
+switch {
+    background-color: @bg_alt;
+    border: 1px solid @active;
+    border-radius: 20px;
+}
+
+switch:checked {
+    background-color: @accent;
+}
+
+progressbar trough, scale trough {
+    background-color: @bg_alt;
+    border-radius: 10px;
+}
+
+progressbar progress, scale highlight {
+    background-color: @accent;
+    border-radius: 10px;
+}
+
+tooltip {
+    background-color: @bg_alt;
+    color: @fg;
+    border: 1px solid @accent;
+    border-radius: 8px;
+}
+
+separator {
+    background-color: @active;
+    min-width: 1px;
+    min-height: 1px;
+}

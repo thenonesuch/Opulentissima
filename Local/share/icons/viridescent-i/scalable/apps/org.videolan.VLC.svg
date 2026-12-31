@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>VLC — GEOFRONT concept</title><defs><linearGradient id="plate" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#324D3F"/><stop offset="1" stop-color="#10211A"/></linearGradient></defs>
+<path d="M17 2 H111 L126 17 V111 L111 126 H17 L2 111 V17 Z" fill="url(#plate)" stroke="#0A1210" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M4 28 V19 L19 4 H44 M104 4 H110 L124 18 V30 M4 99 V110 L18 124 H31 M99 124 H110 L124 110 V99" fill="none" stroke="#FFB74D" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 99 V110 L18 124 H31" fill="none" stroke="#66C989" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-32.9143 -26.1000) scale(1.5143)"><path d="M57 29 H71 L88 78 H97 V90 H31 V78 H40 Z" fill="#BA7938" stroke="#F5D79B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 44 H76 L81 58 H47 Z" fill="#F5D79B"/><path d="M42 70 H86 L91 81 H37 Z" fill="#F5D79B"/><rect x="29" y="84" width="70" height="7" rx="2" fill="#FFB74D"/></g></svg>
