@@ -1,0 +1,34 @@
+# Color
+e scr.color=3
+e scr.utf8=true
+e asm.highlight=true
+
+# Assembly
+e asm.syntax=intel
+e asm.bytes=true
+e asm.comments=true
+e asm.lines=true
+e asm.flags=true
+e asm.pseudo=false
+
+# Analysis
+e anal.autoname=true
+e anal.vars=true
+e anal.calls=true
+
+# Binary
+e bin.relocs.apply=true
+e bin.cache=true
+e bin.strings=true
+
+# Visual mode
+e scr.scrollbar=true
+e cmd.vprompt=true
+
+# Debugger
+e dbg.bep=entry
+
+# Better names
+e asm.sub.var=false
+e asm.sub.jmp=true
+e asm.sub.rel=true
