@@ -1,0 +1,4 @@
+#!/bin/sh
+wpctl set-volume @DEFAULT_AUDIO_SINK@ "$1"
+VAL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}')
+notify-send -h int:value:"$VAL" "Volume" "$VAL%" -r 9992

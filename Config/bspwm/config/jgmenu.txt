@@ -1,0 +1,51 @@
+Games,^pipe(jgmenu_run ob ~/.config/bspwm/config/menu.xml),applications-games
+Internet,^checkout(internet),network-workgroup
+Files,^checkout(files),system-file-manager
+Multimedia,^checkout(media),applications-multimedia
+System,^checkout(system),preferences-system
+BSPWM,^checkout(wm),preferences-desktop
+Power,^checkout(power),system-shutdown
+
+^tag(internet)
+
+Chrome,chromium,chromium
+Discord,vesktop,discord
+Netflix,netflix,netflix
+Telegram,Telegram,telegram
+WhatsApp,whatsie,whatsapp
+
+^tag(files)
+
+File Manager,thunar,system-file-manager
+Yazi,kitty -e yazi,folder-open
+
+^tag(media)
+
+Nitrogen,nitrogen,preferences-desktop-wallpaper
+Pavucontrol,pavucontrol,multimedia-volume-control
+SimpleScreenRecorder,simplescreenrecorder,media-record
+
+^tag(system)
+
+Bpytop,kitty -e bpytop,utilities-system-monitor
+Htop,kitty -e htop,utilities-system-monitor
+NVIDIA Settings,nvidia-settings,nvidia-settings
+Nvtop,kitty -e nvtop,nvidia
+Print Manager,system-config-printer,printer
+Top,kitty -e top,utilities-terminal
+
+^tag(wm)
+
+Restart BSPWM,bspc wm -r,view-refresh
+Reload sxhkd,pkill -USR1 -x sxhkd,view-refresh
+Restart sxhkd,sh -c 'pkill -x sxhkd; sxhkd &',system-restart
+Edit bspwmrc,kitty -e nvim ~/.config/bspwm/bspwmrc,text-editor
+Edit sxhkdrc,kitty -e nvim ~/.config/bspwm/config/sxhkdrc,text-editor
+Theme Picker,~/.config/themes/picker.sh,preferences-desktop-theme
+BlackArch Arsenal,~/.config/bspwm/config/blackarch-rofi.sh,security-high
+
+^tag(power)
+
+Logout,bspc quit,system-log-out
+Reboot,systemctl reboot,system-reboot
+Shutdown,systemctl poweroff,system-shutdown

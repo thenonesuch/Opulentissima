@@ -1,0 +1,64 @@
+#!/bin/sh
+# ⚜ The Volume Valet ⚜
+# Adjusts the household volume and announces it politely.
+
+notify() {
+    notify-send -a monitor -u low -r 9992 -h int:value:"$2" "✦ Volume" "$1"
+}
+
+get_volume() {
+    wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}'
+}
+
+is_muted() {
+    wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED
+}
+
+get_icon() {
+    vol=$(get_volume)
+    if is_muted || [ "$vol" -eq 0 ]; then
+        echo "🔇"
+    elif [ "$vol" -lt 34 ]; then
+        echo "🔈"
+    elif [ "$vol" -lt 67 ]; then
+        echo "🔉"
+    else
+        echo "🔊"
+    fi
+}
+
+show_notification() {
+    if is_muted; then
+        notify "🔇 Muted" 0
+    else
+        notify "$(get_icon) Volume $(get_volume)%" "$(get_volume)"
+    fi
+}
+
+case "$1" in
+    --get)
+        is_muted && echo "muted" || get_volume
+        ;;
+    --inc)
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+        wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+        show_notification
+        ;;
+    --dec)
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+        wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-
+        show_notification
+        ;;
+    --toggle)
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+        show_notification
+        ;;
+    5%+|5%-)
+        # The sxhkd manner of asking
+        wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ "$1"
+        show_notification
+        ;;
+    *)
+        echo "$(get_icon) $(get_volume)%"
+        ;;
+esac

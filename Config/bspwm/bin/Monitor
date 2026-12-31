@@ -1,0 +1,143 @@
+#!/usr/bin/env bash
+# ⚜ The Household Watchman ⚜
+# He observes charger, battery, voice, furnace and vault,
+# and announces every change with impeccable manners.
+
+exec 9>/tmp/monitor.lock
+flock -n 9 || exit 0
+
+declare -A prev last ids
+nextid=9100
+
+say() { # key urgency title body
+  local now; now=$(date +%s)
+  case "$1" in ac|mute) ;; *) [ $((now - ${last[$1]:-0})) -lt 5 ] && return ;; esac
+  last[$1]=$now
+  [ -z "${ids[$1]}" ] && ids[$1]=$((nextid++))
+  notify-send -a monitor -u "$2" -r "${ids[$1]}" "$3" "$4" &
+}
+
+changed() {
+  [ "${prev[$1]}" = "$2" ] && return 1
+  local first=${prev[$1]+x}
+  prev[$1]=$2
+  [ -n "$first" ]
+}
+
+BAT=$(echo /sys/class/power_supply/BAT* | cut -d' ' -f1)
+
+check_ac() {
+  local on cap
+  on=$(cat /sys/class/power_supply/AC*/online 2>/dev/null | head -1)
+  cap=$(cat "$BAT/capacity" 2>/dev/null)
+  [ -z "$on" ] && return
+  if changed ac "$on" && [ "$cap" != 100 ]; then
+    [ "$on" = 1 ] && say ac normal "✦ The Cord" "🔌 Charger Plugged · Battery ${cap}%" \
+                  || say ac normal "✦ The Cord" "🔋 Charger Unplugged · Battery ${cap}%"
+  fi
+}
+
+check_battery() {
+  local cap st
+  cap=$(cat "$BAT/capacity" 2>/dev/null)
+  st=$(cat "$BAT/status" 2>/dev/null)
+  [ -z "$cap" ] || [ "$st" = Charging ] || [ "$cap" = 100 ] && return
+  if   [ "$cap" -le 10 ]; then changed batlow crit && say batlow critical "✦ Battery Imperilled" "🪫 Battery ${cap}%"
+  elif [ "$cap" -le 20 ]; then changed batlow warn && say batlow normal   "✦ Battery Waning"     "🪫 Battery ${cap}%"
+  else prev[batlow]=ok; fi
+}
+
+check_audio() {
+  local raw mute vol sink mic
+  raw=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
+  vol=$(echo "$raw" | awk '{printf "%d%%", $2*100}')
+  case "$raw" in *MUTED*) mute=yes ;; *) mute=no ;; esac
+  sink=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk -F'"' '/node.name/{print $2}')
+  mic=$(pactl list short source-outputs 2>/dev/null | wc -l)
+  changed mute "$mute$vol" && say mute normal "✦ Silence Decree"   "🔇 Speaker Mute $mute · Volume $vol"
+  changed sink "$sink"     && say sink normal "✦ Voice Redirected" "🔊 Speaker Output · ${sink##*.}"
+  changed mic "$([ "$mic" -gt 0 ] && echo on || echo off)" && [ "$mic" -gt 0 ] && \
+    say mic normal "✦ Ears Are Listening" "🎙 Microphone In Use"
+}
+
+GPU_NAME=$(lspci 2>/dev/null | grep -iE 'vga|3d' | grep -oiE 'nvidia|intel|amd' | head -1)
+case "$GPU_NAME" in
+  [Nn]*) GPU_NAME="NVIDIA GPU" ;; [Ii]*) GPU_NAME="Intel GPU" ;;
+  [Aa]*) GPU_NAME="AMD GPU" ;;    *)     GPU_NAME="GPU" ;;
+esac
+
+check_gpu() {
+  local gt gu
+  command -v nvidia-smi >/dev/null || return
+  IFS=, read -r gt gu < <(nvidia-smi --query-gpu=temperature.gpu,utilization.gpu \
+    --format=csv,noheader,nounits 2>/dev/null | tr -d ' ')
+  [ -z "$gt" ] && return
+  if [ "$gt" -ge 85 ]; then changed gpu crit && say gpu critical "✦ The Furnace Roareth" "🎮 $GPU_NAME Temperature ${gt}°C · Usage ${gu}%"
+  else prev[gpu]=ok; fi
+}
+
+check_net() {
+  local ssid ipaddr vpn
+  ssid=$(nmcli -t -f active,ssid dev wifi 2>/dev/null | awk -F: '$1=="yes"{print $2}')
+  ipaddr=$(ip -4 route get 1.1.1.1 2>/dev/null | grep -oP 'src \K\S+')
+  vpn=$(ip -o link show type wireguard 2>/dev/null | wc -l)
+  changed wifi "$ssid" && [ -n "$ssid" ] && say wifi normal "✦ New Allegiance"      "📶 Wi-Fi Connected · $ssid"
+  changed ip "$ipaddr" && say ip normal   "✦ Thy Address Altered" "🌐 IP Address · ${ipaddr:-none}"
+  changed vpn "$vpn"   && say vpn normal  "✦ The Veil Shifteth"   "🛡 VPN Tunnel · $vpn active"
+}
+
+check_sys() {
+  local temp ram swap failed hog hp m d
+  temp=$(cat /sys/class/thermal/thermal_zone*/temp 2>/dev/null | sort -rn | head -1)
+  temp=$(( ${temp:-0} / 1000 ))
+  ram=$(free | awk '/Mem:/{printf "%d", $3/$2*100}')
+  swap=$(free | awk '/Swap:/{if($2>0)printf "%d",$3/$2*100; else print 0}')
+  failed=$(systemctl --failed --no-legend 2>/dev/null | wc -l)
+  hog=$(ps -eo pcpu,comm --sort=-pcpu | awk 'NR==2{print $2" "$1"%"}')
+
+  if   [ "$temp" -ge 90 ]; then changed temp crit && say temp critical "✦ The Furnace Roareth" "🌡 CPU Temperature ${temp}°C"
+  elif [ "$temp" -ge 80 ]; then changed temp warn && say temp normal   "✦ The Furnace Warmeth" "🌡 CPU Temperature ${temp}°C"
+  else prev[temp]=ok; fi
+
+  [ "$ram" -ge 90 ]  && changed ram crit  && say ram normal  "✦ Memory Besieged" "🧠 Memory RAM ${ram}%"
+  [ "$ram" -lt 85 ]  && prev[ram]=ok
+  [ "$swap" -ge 50 ] && changed swap crit && say swap normal "✦ Swap Summoned"   "💱 Swap Memory ${swap}%"
+  [ "$swap" -lt 40 ] && prev[swap]=ok
+
+  changed failed "$failed" && [ "$failed" -gt 0 ] && \
+    say failed normal "✦ Servants Have Fallen" "💀 Systemd Service Failed · $failed"
+
+  hp=${hog##* }; hp=${hp%\%}
+  [ "${hp%.*}" -ge 80 ] 2>/dev/null && changed hog "${hog%% *}" && \
+    say hog normal "✦ A Glutton Emergeth" "⚙️ Process CPU Usage · $hog"
+
+  while read -r m d; do
+    [ "$d" -ge 90 ] && changed "disk$m" crit && say disk normal "✦ The Vault Overfloweth" "🗄 Disk $m ${d}%"
+    [ "$d" -lt 85 ] && prev["disk$m"]=ok
+  done < <(df -P / /home 2>/dev/null | awk 'NR>1{gsub("%","",$5); print $6, $5}')
+}
+
+# The cord and the battery, watched closely
+{ check_ac; check_battery
+  while true; do sleep 2; check_ac; check_battery; done; } &
+
+# The voice, watched by event rather than by polling
+{ check_audio
+  pactl subscribe 2>/dev/null | grep --line-buffered -E 'sink|source' |
+  while read -r _; do check_audio; done; } &
+
+# Guests arriving and departing: USB, storage, bluetooth
+udevadm monitor --udev --subsystem-match=usb --subsystem-match=block \
+  --subsystem-match=bluetooth 2>/dev/null |
+while read -r act dev _; do
+  case "$act" in add|remove) ;; *) continue ;; esac
+  case "$dev" in
+    *usb*)       say usb   normal "✦ USB Realm Shifted" "🔌 USB Device $act" ;;
+    *block*)     [ "$act" = add ] && say block normal "✦ A Vessel Docketh" "💾 Storage Device · ${dev##*/}" ;;
+    *bluetooth*) say bt    normal "✦ Bluetooth Court"   " Bluetooth Device $act" ;;
+  esac
+done &
+
+# All remaining affairs, inspected every five seconds
+check_net; check_sys; check_gpu
+while true; do sleep 5; check_net; check_sys; check_gpu; done

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# ⚜ The Portrait Gallery ⚜
+# Colours borrowed from the reigning theme,
+# the frame itself from the viridescent template.
+
+dir="$HOME/Pictures/Wallpapers"
+cache="$HOME/.cache/wallpaper-picker.rasi"
+current="$HOME/.config/themes/rofi/current.rasi"
+template="$HOME/.config/themes/rofi/wallpaper.rasi.tmpl"
+
+[ -d "$dir" ] || { notify-send -a monitor "✦ The Gallery Is Bare" "🖼 No wallpapers found in $dir"; exit 1; }
+
+{ echo "* {"
+  awk '/^\* \{/,/^\}/' "$current" | grep -E ':\s*#'
+  echo "}"
+  cat "$template"
+} > "$cache"
+
+sel=$(find "$dir" -maxdepth 1 -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
+        -printf '%f\n' | sort |
+      while read -r f; do printf '%s\0icon\x1f%s/%s\n' "$f" "$dir" "$f"; done |
+      rofi -dmenu -i -p "⚜ Choose Thy Portrait" -show-icons -theme "$cache")
+
+[ -z "$sel" ] && exit 0
+
+nitrogen --set-zoom-fill --save "$dir/$sel"
+notify-send -a monitor "✦ Portrait Hung" "🖼 Wallpaper Changed · $sel"

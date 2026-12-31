@@ -1,0 +1,43 @@
+configuration { font: "Iosevka Nerd Font 11"; }
+* { background-color: transparent; text-color: @fg; }
+window {
+    location: center; anchor: center; width: 78%; padding: 15px;
+    border: 2px; border-color: @red; border-radius: 12px;
+    background-color: @panel; children: [ mainbox ];
+}
+mainbox { orientation: vertical; children: [ inputbar, listview ]; spacing: 12px; background-color: @panel; }
+inputbar {
+    children: [ textbox, entry ]; expand: false; padding: 7px; margin: 2px 0 4px;
+    border: 1px; border-color: @red-dark; border-radius: 11px; background-color: @bg;
+}
+textbox {
+    str: ""; expand: false; padding: 8px 14px; horizontal-align: 0.5; vertical-align: 0.5;
+    border: 1px; border-color: @red-dark; border-radius: 8px;
+    background-color: @card-hover; text-color: @red-bright; font: "Iosevka Nerd Font 15";
+}
+entry {
+    expand: true; padding: 10px 14px; placeholder: "Search Wallpaper..."; placeholder-color: @muted;
+    border: 1px; border-color: @card-hover; border-radius: 8px; background-color: @bg;
+    text-color: @fg; cursor-color: @red-bright; cursor-width: 2px; font: "Iosevka Nerd Font 11";
+}
+listview {
+    columns: 5; lines: 3; fixed-height: true; fixed-columns: true; dynamic: false;
+    cycle: false; layout: vertical; flow: horizontal; spacing: 8px;
+    scrollbar: true; scrollbar-width: 6px; margin: 2px; padding: 3px; background-color: @panel;
+}
+element {
+    orientation: vertical; padding: 9px 11px; margin: 1px;
+    border: 1px; border-color: @card-hover; border-radius: 9px;
+    background-color: @card; text-color: @fg; cursor: pointer;
+}
+element selected { border-color: @red; background-color: @red; text-color: @bg; }
+element-icon { size: 135px; background-color: transparent; horizontal-align: 0.5; }
+element-text {
+    vertical-align: 0.5; horizontal-align: 0.5; font: "Iosevka Nerd Font 10";
+    background-color: transparent; text-color: @fg;
+}
+element-text selected { background-color: transparent; text-color: @bg; }
+scrollbar {
+    background-color: @card; handle-color: @red; handle-width: 5px;
+    border-color: @red-dark; handle-rounded-corners: true;
+}

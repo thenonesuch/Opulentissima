@@ -1,0 +1,79 @@
+configuration { font: "Iosevka Nerd Font 11"; }
+* {
+    bg: #12081f; card: #1d1033;
+    pink: #ff2e97; cyan: #00e5ff; yellow: #ffe600;
+    green: #39ff14; purple: #b537f2; orange: #ff7b00;
+    fg: #ffffff; muted: #b8a9d9;
+    background-color: @bg; text-color: @fg;
+}
+window {
+    location: center; anchor: center; width: 88%;
+    padding: 15px; border: 3px; border-color: @pink;
+    border-radius: 14px; background-color: @bg;
+    children: [ mainbox ];
+}
+mainbox {
+    orientation: vertical; children: [ inputbar, listview ];
+    spacing: 12px; background-color: @bg;
+}
+inputbar {
+    children: [ textbox, entry ]; expand: false;
+    padding: 7px; margin: 2px 0 4px; border: 2px;
+    border-color: @cyan; border-radius: 11px; background-color: @bg;
+}
+textbox {
+    str: "☠"; expand: false; padding: 8px 14px;
+    horizontal-align: 0.5; vertical-align: 0.5;
+    border: 1px; border-color: @yellow; border-radius: 8px;
+    background-color: @purple; text-color: @yellow;
+    font: "Iosevka Nerd Font 15";
+}
+entry {
+    expand: true; padding: 10px 14px;
+    placeholder: "Search BlackArch tools..."; placeholder-color: @muted;
+    border: 1px; border-color: @green; border-radius: 8px;
+    background-color: @bg; text-color: @cyan;
+    cursor-color: @pink; cursor-width: 2px;
+}
+listview {
+    columns: 3; lines: 6; fixed-height: true; fixed-columns: true;
+    dynamic: false; cycle: false; layout: vertical; flow: horizontal;
+    spacing: 8px; scrollbar: true; scrollbar-width: 6px;
+    margin: 2px; padding: 3px; background-color: @bg;
+}
+element {
+    orientation: vertical; padding: 9px 11px; margin: 1px;
+    border: 1px; border-color: @purple; border-radius: 9px;
+    background-color: @card; text-color: @fg;
+}
+element alternate.normal {
+    border-color: @cyan; background-color: #0d2133;
+}
+element selected {
+    border: 2px; border-color: @yellow; border-radius: 9px;
+    background-color: @pink; text-color: #12081f;
+}
+element-text {
+    vertical-align: 0.5; horizontal-align: 0.0;
+    font: "Iosevka Nerd Font 10"; text-color: @fg;
+}
+element-text selected { text-color: #12081f; }
+scrollbar {
+    background-color: @card; handle-color: @orange;
+    handle-width: 5px; border-color: @pink; handle-rounded-corners: true;
+}
+
+/* fix selected ilang + bg item */
+window, mainbox, listview, inputbar { background-color: #000000; }
+element { background-color: #0a0a0a; }
+element alternate.normal { background-color: #050505; }
+element-text { background-color: transparent; }
+element selected {
+    background-color: #000000;
+    border: 2px; border-color: #ff2e97;
+    text-color: #ffe600;
+}
+element-text selected {
+    background-color: transparent;
+    text-color: #ffe600;
+}

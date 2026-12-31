@@ -1,0 +1,4 @@
+#!/bin/sh
+brightnessctl set "$1"
+VAL=$(brightnessctl | grep -oP '\d+(?=%)' | tail -1)
+notify-send -h int:value:"$VAL" "Brightness" "$VAL%" -r 9991

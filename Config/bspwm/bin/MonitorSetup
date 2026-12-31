@@ -1,0 +1,67 @@
+#!/bin/sh
+# ⚜ The Monitor Arrangement ⚜
+# A grand 34" landscape for the main hall,
+# a 27" portrait standing attendance at its left.
+
+XRANDR_OUTPUT=$(xrandr)
+
+# Dismiss any monitor that has departed
+echo "$XRANDR_OUTPUT" | while read -r mon state _; do
+    [ "$state" = "disconnected" ] && xrandr --output "$mon" --off
+done
+
+# Preferred mode and refresh rate of a given monitor
+get_monitor_info() {
+    echo "$XRANDR_OUTPUT" | awk -v monitor="$1" '
+        $1 == monitor { getline; print $1, $2 }
+    ' | tr -d '*+'
+}
+
+set -- $(echo "$XRANDR_OUTPUT" | awk '$2 == "connected" {print $1}')
+NUM_MONITORS=$#
+
+case $NUM_MONITORS in
+    1)
+        monitor_1="$1"
+        set -- $(get_monitor_info "$monitor_1")
+
+        xrandr --output "$monitor_1" --primary --mode "$1" --pos 0x0 --rate "$2"
+        bspc monitor "$monitor_1" -d 1 2 3 4 5 6 7
+        ;;
+
+    2)
+        # The wider gentleman is the 34" landscape;
+        # his companion shall stand in portrait.
+        for mon in "$1" "$2"; do
+            set -- $(get_monitor_info "$mon")
+            width="${1%%x*}"
+            if [ "$width" -ge 3000 ]; then
+                LANDSCAPE="$mon"; L_MODE="$1"; L_RATE="$2"
+            else
+                PORTRAIT="$mon";  P_MODE="$1"; P_RATE="$2"
+            fi
+        done
+
+        # Portrait on the left, turned upon his side.
+        # Landscape primary, centred against his taller neighbour.
+        p_width="${P_MODE%%x*}"    # native width, becomes height once turned
+        p_height="${P_MODE##*x}"   # native height, becomes width once turned
+        l_height="${L_MODE##*x}"
+        l_y=$(( (p_width - l_height) / 2 ))
+
+        xrandr --output "$PORTRAIT"  --mode "$P_MODE" --rate "$P_RATE" \
+                   --rotate left --pos 0x0 \
+               --output "$LANDSCAPE" --primary --mode "$L_MODE" --rate "$L_RATE" \
+                   --rotate normal --pos "${p_height}x${l_y}"
+
+        # The main hall keeps the first five rooms;
+        # the portrait wing keeps the last two.
+        bspc monitor "$LANDSCAPE" -d 1 2 3 4 5
+        bspc monitor "$PORTRAIT"  -d 6 7
+        bspc wm -O "$PORTRAIT" "$LANDSCAPE"
+        ;;
+
+    *)
+        echo "⚜ Alas, $NUM_MONITORS monitors is beyond this household's arrangements."
+        ;;
+esac

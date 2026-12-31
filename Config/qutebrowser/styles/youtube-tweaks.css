@@ -1,0 +1,21 @@
+/* Shorts: buang per item, bukan per section */
+ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+ytd-grid-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+ytd-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts] {
+  display: none !important;
+}
+
+/* Fokus nonton: rekomendasi kanan dibuang, video full lebar */
+ytd-watch-flexy #secondary { display: none !important; }
+ytd-watch-flexy #primary { width: 100% !important; flex: 1 !important; max-width: none !important; }
+
+/* Sidebar dibuang, top bar tetap buat search */
+ytd-mini-guide-renderer, ytd-guide-renderer { display: none !important; }
+.ytd-app { margin-left: 0 !important; }
+
+/* Kosmetik */
+.ytp-gradient-bottom { display: none !important; }
+ytd-chip-cloud-chip-renderer .chip-container { border-radius: 0 !important; }
+ytd-thumbnail, yt-img-shadow .yt-spec-avatar-shape__image { border-radius: 10% !important; }

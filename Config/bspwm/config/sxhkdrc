@@ -1,0 +1,141 @@
+# ⚜ ================================================== ⚜
+#                THE KEYBIND LEDGER
+#        Every chord, recorded with impeccable manners
+# ⚜ ================================================== ⚜
+
+# --------------------------------------------------
+# ⚜ Applications
+# --------------------------------------------------
+
+alt + n
+    kitty -e sh -c "cd ~/.config/nvim && nvim"
+
+# --------------------------------------------------
+# ⚜ Launcher & Terminals
+# --------------------------------------------------
+
+super + space
+    rofi -show drun -theme ~/.config/themes/rofi/current.rasi
+
+super + Return
+    kitty
+
+alt + Return
+    prime-run ghostty
+
+alt + space
+    ~/.config/bspwm/config/blackarch-rofi.sh
+
+# --------------------------------------------------
+# ⚜ Reload the Estate
+# --------------------------------------------------
+
+super + Escape
+    sh -c 'pkill -USR1 -x sxhkd && notify-send -t 1500 "⚜ SXHKD" "The ledger has been read anew."'
+
+super + alt + r
+    bspc wm -r
+
+# --------------------------------------------------
+# ⚜ Window States
+# --------------------------------------------------
+
+alt + f
+    bspc node -t fullscreen
+
+alt + a
+    bspc node -t floating
+
+alt + t
+    bspc node -t tiled
+
+# --------------------------------------------------
+# ⚜ Window Control
+# --------------------------------------------------
+
+super + q
+    bspc node -c
+
+super + alt + x
+    bspc node -k
+
+alt + Tab
+    bspc node -f last
+
+# --------------------------------------------------
+# ⚜ Workspaces
+# --------------------------------------------------
+
+super + {1-7}
+    bspc desktop -f '^{1-7}'
+
+super + shift + {1-7}
+    bspc node -d '^{1-7}'
+
+super + Left
+    bspc desktop -f prev.local
+
+super + Right
+    bspc desktop -f next.local
+
+# --------------------------------------------------
+# ⚜ Brightness & Volume
+# --------------------------------------------------
+
+alt + Left
+    brightnessctl set 5%-
+
+alt + Right
+    brightnessctl set +5%
+
+alt + Down
+    pactl set-sink-volume @DEFAULT_SINK@ -5%
+
+alt + Up
+    pactl set-sink-volume @DEFAULT_SINK@ +5%
+
+# --------------------------------------------------
+# ⚜ Portraits of the Screen
+# --------------------------------------------------
+
+# A chosen region, captured at once
+super + alt + a
+    mkdir -p ~/Pictures/screenshots; FILE=~/Pictures/screenshots/$(date +%Y%m%d_%H%M%S).png; maim -s "$FILE" && xclip -selection clipboard -t image/png < "$FILE" && notify-send -i "$FILE" "⚜ Portrait Taken" "Saved: $FILE"
+
+# The whole estate, captured at once
+super + alt + s
+    mkdir -p ~/Pictures/screenshots; FILE=~/Pictures/screenshots/$(date +%Y%m%d_%H%M%S).png; maim "$FILE" && xclip -selection clipboard -t image/png < "$FILE" && notify-send -i "$FILE" "⚜ Portrait Taken" "Saved: $FILE"
+
+# The whole estate, after a three-second pause to compose oneself
+super + alt + d
+    mkdir -p ~/Pictures/screenshots; FILE=~/Pictures/screenshots/$(date +%Y%m%d_%H%M%S).png; sleep 3; maim "$FILE" && xclip -selection clipboard -t image/png < "$FILE" && notify-send -i "$FILE" "⚜ Portrait Taken" "Saved: $FILE"
+
+# --------------------------------------------------
+# ⚜ Themes & Wallpaper
+# --------------------------------------------------
+
+super + shift + x
+    ~/.config/themes/picker.sh
+
+super + shift + w
+    ~/.config/bspwm/bin/wallpaper-picker
+
+# --------------------------------------------------
+# ⚜ The Menu
+# --------------------------------------------------
+
+~button3
+    ~/.config/bspwm/script/jgmenu.sh
+
+# --------------------------------------------------
+# ⚜ System
+# --------------------------------------------------
+
+ctrl + super + alt + l
+    ~/.config/bspwm/bin/lockscreen
+
+ctrl + super + alt + r
+    reboot
+
+ctrl + super + alt + p
+    poweroff

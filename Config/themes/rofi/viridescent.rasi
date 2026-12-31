@@ -1,0 +1,158 @@
+/*
+ * VIRIDESCENT
+ * Layout: 4 Columns x 8 Rows
+ */
+
+configuration {
+    modi: "drun";
+    display-drun: "Apps";
+    display-run: "";
+    drun-display-format: "{name}";
+    font: "Iosevka Nerd Font 11";
+}
+
+* {
+    bg:          #0c0c12;
+    panel:       #0c0c12;
+    card:        #12121a;
+    card-hover:  #222233;
+
+    red:         #ade60b;
+    red-bright:  #39ff14;
+    red-dark:    #ade60b;
+    red-dim:     #ade60b;
+
+    fg:          #f0f0ff;
+    muted:       #9a9ab2;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 88%;
+    padding: 15px;
+    border: 2px;
+    border-color: @red;
+    border-radius: 12px;
+    background-color: @panel;
+    children: [ mainbox ];
+}
+
+mainbox {
+    orientation: vertical;
+    children: [ inputbar, listview ];
+    spacing: 12px;
+    background-color: @panel;
+}
+
+inputbar {
+    children: [ textbox, entry ];
+    expand: false;
+    padding: 7px;
+    margin: 2px 0 4px;
+    border: 1px;
+    border-color: @red-dark;
+    border-radius: 11px;
+    background-color: @bg;
+}
+
+textbox {
+    str: "";
+    expand: false;
+    padding: 8px 14px;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    border: 1px;
+    border-color: @red-dark;
+    border-radius: 8px;
+    background-color: @card-hover;
+    text-color: @red-bright;
+    font: "Iosevka Nerd Font 15";
+}
+
+entry {
+    expand: true;
+    padding: 10px 14px;
+    placeholder: "Search...";
+    placeholder-color: @muted;
+    border: 1px;
+    border-color: #2a2a3d;
+    border-radius: 8px;
+    background-color: @bg;
+    text-color: @fg;
+    cursor-color: @red-bright;
+    cursor-width: 2px;
+    font: "Iosevka Nerd Font 11";
+}
+
+listview {
+    columns: 4;
+    lines: 8;
+    fixed-height: true;
+    fixed-columns: true;
+    dynamic: false;
+    cycle: false;
+    layout: vertical;
+    flow: horizontal;
+    spacing: 8px;
+    scrollbar: true;
+    scrollbar-width: 6px;
+    margin: 2px;
+    padding: 3px;
+    background-color: @panel;
+}
+
+element {
+    orientation: vertical;
+    padding: 9px 11px;
+    margin: 1px;
+    border: 1px;
+    border-color: #2a2a3d;
+    border-radius: 9px;
+    background-color: @card;
+    text-color: @fg;
+}
+
+element selected {
+    border: 1px;
+    border-color: #ade60b;
+    border-radius: 9px;
+    background-color: #ade60b;
+    text-color: #0c0c12;
+}
+
+element-text {
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+    font: "Iosevka Nerd Font 10";
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element-icon {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: #0c0c12;
+}
+
+scrollbar {
+    background-color: #12121a;
+    handle-color: @red;
+    handle-width: 5px;
+    border-color: @red-dark;
+    handle-rounded-corners: true;
+}
+
+listview, element, element selected, element-text {
+    cursor: pointer;
+}
+
+entry {
+    cursor: text;
+}

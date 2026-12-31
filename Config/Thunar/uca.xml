@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+
+<action>
+	<icon>utilities-terminal</icon>
+	<name>⚜ Open Terminal Here</name>
+	<submenu></submenu>
+	<unique-id>vestiary-001</unique-id>
+	<command>kitty --directory %f</command>
+	<description>Summon a terminal within these walls</description>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+
+<action>
+	<icon>text-editor</icon>
+	<name>⚜ Edit in Neovim</name>
+	<submenu></submenu>
+	<unique-id>vestiary-002</unique-id>
+	<command>kitty nvim %f</command>
+	<description>Present this manuscript to Neovim</description>
+	<patterns>*</patterns>
+	<text-files/>
+	<other-files/>
+</action>
+
+<action>
+	<icon>image-x-generic</icon>
+	<name>⚜ Hang as Wallpaper</name>
+	<submenu></submenu>
+	<unique-id>vestiary-003</unique-id>
+	<command>nitrogen --set-zoom-fill %f --save</command>
+	<description>Hang this portrait upon the estate wall</description>
+	<patterns>*.jpg;*.jpeg;*.png;*.webp</patterns>
+	<image-files/>
+</action>
+
+<action>
+	<icon>archive-extract</icon>
+	<name>Extract Here</name>
+	<submenu></submenu>
+	<unique-id>vestiary-004</unique-id>
+	<command>kitty sh -c 'for f in %F; do case "$f" in *.tar.gz|*.tgz) tar xzf "$f";; *.tar.xz) tar xJf "$f";; *.tar.bz2) tar xjf "$f";; *.tar) tar xf "$f";; *.zip) unzip "$f";; *.7z) 7z x "$f";; *.rar) unrar x "$f";; esac; done; echo; echo "⚜ Unsealed. Press Enter to depart."; read'</command>
+	<description>Unseal this archive upon the spot</description>
+	<patterns>*.tar.gz;*.tgz;*.tar.xz;*.tar.bz2;*.tar;*.zip;*.7z;*.rar</patterns>
+	<other-files/>
+</action>
+
+<action>
+	<icon>archive-insert</icon>
+	<name>Compress to .tar.gz</name>
+	<submenu></submenu>
+	<unique-id>vestiary-005</unique-id>
+	<command>kitty sh -c 'tar czf %n.tar.gz %F &amp;&amp; notify-send "⚜ Sealed" "%n.tar.gz is ready"'</command>
+	<description>Seal the selection into a tarball</description>
+	<patterns>*</patterns>
+	<directories/>
+	<other-files/>
+	<text-files/>
+	<image-files/>
+	<audio-files/>
+	<video-files/>
+</action>
+
+<action>
+	<icon>archive-insert</icon>
+	<name>Compress to .zip</name>
+	<submenu></submenu>
+	<unique-id>vestiary-006</unique-id>
+	<command>kitty sh -c 'zip -r %n.zip %F &amp;&amp; notify-send "⚜ Sealed" "%n.zip is ready"'</command>
+	<description>Seal the selection into a zip</description>
+	<patterns>*</patterns>
+	<directories/>
+	<other-files/>
+	<text-files/>
+	<image-files/>
+	<audio-files/>
+	<video-files/>
+</action>
+
+<action>
+	<icon>edit-copy</icon>
+	<name>Copy Path</name>
+	<submenu></submenu>
+	<unique-id>vestiary-007</unique-id>
+	<command>printf %f | xclip -selection clipboard</command>
+	<description>Copy the full path to thy clipboard</description>
+	<patterns>*</patterns>
+	<directories/>
+	<other-files/>
+	<text-files/>
+	<image-files/>
+	<audio-files/>
+	<video-files/>
+</action>
+
+<action>
+	<icon>dialog-password</icon>
+	<name>SHA256 Checksum</name>
+	<submenu></submenu>
+	<unique-id>vestiary-008</unique-id>
+	<command>kitty sh -c 'sha256sum %F; echo; echo "⚜ Press Enter to depart."; read'</command>
+	<description>Verify the seal of this file</description>
+	<patterns>*</patterns>
+	<other-files/>
+	<text-files/>
+	<image-files/>
+	<audio-files/>
+	<video-files/>
+</action>
+
+<action>
+	<icon>application-x-executable</icon>
+	<name>Make Executable</name>
+	<submenu></submenu>
+	<unique-id>vestiary-009</unique-id>
+	<command>chmod +x %F</command>
+	<description>Grant this script permission to perform</description>
+	<patterns>*.sh;*.py;*.pl;*.rb</patterns>
+	<text-files/>
+	<other-files/>
+</action>
+
+<action>
+	<icon>folder-open</icon>
+	<name>Open as Root</name>
+	<submenu></submenu>
+	<unique-id>vestiary-010</unique-id>
+	<command>pkexec thunar %f</command>
+	<description>Enter these chambers with master keys</description>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+
+</actions>

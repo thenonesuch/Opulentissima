@@ -1,0 +1,113 @@
+configuration {
+	modi:					"drun";
+	display-drun: 			"Apps";
+	drun-display-format:    "{name}";
+	font:				    "JetBrainsMono Nerd Font 8";
+	show-icons:              true;
+	icon-theme: 			"Papirus";
+}
+
+@theme "/dev/null"
+
+* {
+	bg:				#000000;
+	fg:				#f2d9d9;
+	accent:			#140000;
+    active:      	#3d0a0a;
+	card-hover:     #1f0000;
+	red:            #ff0000;
+	red-bright:     #ff3333;
+	rad:			12px;
+
+	background-color: transparent;
+	text-color:	@fg;
+}
+
+window {
+	transparency: "real";
+	width: 60%;
+	location: north;
+	anchor: north;
+	x-offset: 0%;
+	y-offset: 2%;
+	border: 2px;
+	border-color: @red;
+	border-radius: @rad;
+	background-color: @bg;
+	children: [ mainbox ];
+}
+
+mainbox {
+	orientation: vertical;
+	children: [ inputbar, listview ];
+	background-color: @bg;
+	border-radius: @rad;
+}
+
+inputbar {
+	children: [ textbox, entry ];
+	expand: false;
+	margin: 12px 12px 0 12px;
+	border-radius: @rad;
+	background-color: @active;
+}
+
+textbox {
+    str: "";
+    expand: false;
+    padding: 0 1% 0;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    border-radius: @rad;
+    background-color: @accent;
+    text-color: @fg;
+    font: "Material Icons 17";
+}
+
+entry {
+	expand: true;
+	padding: 1%;
+    placeholder: "Search";
+    placeholder-color: @red-bright;
+	border-radius: @rad;
+    background-color: @active;
+    text-color: @fg;
+    cursor-color: @red-bright;
+}
+
+listview {
+	columns: 6;
+	lines: 1;
+	fixed-height: true;
+	cycle: false;
+    margin: 8px 12px 12px 12px;
+    spacing: 4px;
+    background-color: @bg;
+}
+
+element {
+	orientation: vertical;
+	padding: 0.5em 0.3em;
+	border: 1px;
+	border-color: transparent;
+	border-radius: @rad;
+	background-color: transparent;
+}
+
+element selected {
+	background-color: @active;
+	border: 1px;
+	border-color: @red;
+	text-color: @fg;
+	border-radius: @rad;
+}
+
+element-text, element-icon {
+	padding: 0.2em;
+	horizontal-align: 0.5;
+	background-color: transparent;
+	text-color: inherit;
+}
+
+element-icon { size: 36px; }
+listview, element, element selected, element-text, element-icon { cursor: pointer; }

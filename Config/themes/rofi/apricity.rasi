@@ -1,0 +1,87 @@
+configuration {
+  modi: "drun";
+  display-drun: "";
+  show-icons: true;
+  drun-display-format: "{icon}  {name}";
+  font: "JetBrains Mono 10";
+}
+
+@theme "/dev/null"
+
+* {
+  bg: #1a1611;
+  panel: #211a13;
+  card: #2a2016;
+  fg: #f2e4c9;
+  al: #b39b78;
+  accent: #d9a05b;
+  accent-dim: #8a6238;
+  border-radius: 0.4em;
+  background-color: transparent;
+  text-color: @fg;
+}
+
+window {
+  location: center;
+  anchor: center;
+  width: 32%;
+  spacing: 0;
+  border: 2px;
+  border-color: @accent-dim;
+  border-radius: 0.6em;
+  background-color: @bg;
+  children: [ box ];
+}
+
+box {
+  padding: 0.75em;
+  spacing: 0.5em;
+  background-color: @bg;
+  children: [ entry, listview ];
+}
+
+entry {
+  placeholder: "Search...";
+  placeholder-color: @al;
+  padding: 0.75em;
+  expand: false;
+  border: 1px;
+  border-color: @accent-dim;
+  border-radius: 0.4em;
+  background-color: @panel;
+  text-color: @fg;
+  cursor-color: @accent;
+}
+
+listview {
+  lines: 10;
+  spacing: 0.25em;
+  background-color: @bg;
+  scrollbar: false;
+}
+
+element {
+  text-color: @al;
+  padding: 0.75em;
+  margin: 0.1em 0;
+  border: 1px;
+  border-color: transparent;
+  border-radius: 0.4em;
+  background-color: transparent;
+}
+
+element selected {
+  text-color: @fg;
+  border: 1px;
+  border-color: @accent;
+  background-color: @card;
+}
+
+element-text, element-icon {
+  background-color: transparent;
+  text-color: inherit;
+}
+
+listview, element, element selected, element-text, element-icon {
+  cursor: pointer;
+}
