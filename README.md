@@ -1,31 +1,30 @@
 
-
 <div align="center">
 
 # 🎩 Opulentissima
 
-### *A Most Distinguished Arch Linux Desktop*
+### *As Curated by a Gentleman of Questionable Sanity*
 
-*Four Seasons. One Desktop. An Unreasonable Devotion to Elegance.*
+**Four Themes. One Desktop. An Unreasonable Devotion to Elegance.**
 
-![Arch Linux](https://img.shields.io/badge/Arch%20Linux-supported-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
-![BSPWM](https://img.shields.io/badge/Window%20Manager-bspwm-2E3440?style=for-the-badge)
-![X11](https://img.shields.io/badge/Display%20Server-X11-5B8C5A?style=for-the-badge)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-supported-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
+![BSPWM](https://img.shields.io/badge/Window_Manager-bspwm-2E3440?style=for-the-badge)
+![X11](https://img.shields.io/badge/Display_Server-X11-5B8C5A?style=for-the-badge)
 ![Bash](https://img.shields.io/badge/Shell-Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
 
-*For the discerning gentleman who believes that even a desktop ought to possess impeccable manners.*
+*A desktop that dresses well, judges quietly, and suffers no mismatched colours.*
 
 </div>
 
 ---
 
-## 🕯️ The Estate
+## 📜 The Estate
 
-**Opulentissima** is a bespoke Arch Linux desktop configuration, built upon **bspwm and X11**.
+**Opulentissima** is a bespoke Arch Linux desktop configuration built upon **bspwm and X11**.
 
-A carefully assembled collection of applications, scripts, and dotfiles, accompanied by four coordinated themes. From the window manager to the terminal, from the icons to the wallpaper, every detail has been invited to attend the same occasion.
+A collection of dotfiles, applications, and custom scripts, accompanied by four coordinated themes. From window borders to terminal colours, icons to wallpapers, every detail is invited to attend the same occasion.
 
-## 🎨 The Four Seasons
+## 🌿 The Four Seasons
 
 | Theme | Character | Icons | Cursor |
 |:---|:---|:---|:---|
@@ -34,13 +33,13 @@ A carefully assembled collection of applications, scripts, and dotfiles, accompa
 | **Everblush** | A gentle verdant hue | BeautyLine | everblush |
 | **Rubescent** | Crimson elegance | rubescent-i | rubescent |
 
-Change thy appearance with the following commands:
+Choose thy season:
 
 ```bash
 ~/.config/themes/picker.sh
 ```
 
-Or summon a particular season:
+Or command it directly:
 
 ```bash
 ~/.config/themes/switch.sh rubescent
@@ -48,20 +47,21 @@ Or summon a particular season:
 
 ## 🏰 The Household
 
-| Department | Servants |
+| Department | Applications |
 |:---|:---|
 | Window Management | bspwm, sxhkd |
-| Compositor | picom |
-| Launcher & Menus | Rofi, jgmenu |
+| Compositor & Settings | picom, xsettingsd |
+| Launchers & Menus | Rofi, jgmenu |
 | Notifications | Dunst |
 | Terminals | Kitty, Ghostty |
 | Browser & Editor | qutebrowser, Neovim |
-| File Management | Thunar, Yazi |
-| Shell | Bash, Starship, zoxide, McFly, Carapace |
-| Media | mpv, nsxiv |
+| File Management | Thunar, udiskie, Yazi |
+| Shell | Bash, Starship, eza, zoxide, McFly, Carapace |
+| Media | mpv, nsxiv, pavucontrol |
+| Utilities | clipcat, maim, xclip, xsel |
 | Appearance | GTK, custom icons, cursors and wallpapers |
 
-The estate also includes a BlackArch application menu and a collection of custom desktop scripts.
+Also furnished with BlackArch menu integration and custom desktop utilities.
 
 ## 🖼️ Portraits of the Estate
 
@@ -85,7 +85,7 @@ The estate also includes a BlackArch application menu and a collection of custom
 
 </div>
 
-## 📜 Installation
+## 👑 Installation
 
 Designed exclusively for **Arch Linux**.
 
@@ -96,25 +96,37 @@ git clone https://github.com/thenonesuch/Opulentissima.git
 cd Opulentissima
 ```
 
-**Full Installation**
+### Full Installation
 
-Install the packages, configure the repositories, and deploy the desktop:
+Install packages, configure repositories, select graphics hardware, and deploy the desktop:
 
 ```bash
 ./install.sh --packages rubescent
 ```
 
-The installer shall configure Chaotic-AUR and BlackArch, install the required package collections, prompt for graphics hardware, and deploy the selected desktop theme.
+The installer shall:
 
-**Configuration Only**
+1. Configure Chaotic-AUR and BlackArch repositories.
+2. Install paru and yay.
+3. Ask for graphics hardware selection: NVIDIA 580xx, Intel, or AMD.
+4. Install the corresponding graphics packages and required NVIDIA DKMS headers.
+5. Install the configured desktop and AUR packages.
+6. Back up matching existing configurations.
+7. Deploy desktop configurations, local assets, and home dotfiles.
+8. Apply the selected theme.
+9. Fetch anime wallpapers from Wallhaven into `~/Pictures/Wallpapers`.
 
-Already possess the necessary packages? Deploy the dotfiles without the package installation process:
+The wallpaper count depends upon availability and successful downloads; an exact total is not guaranteed.
+
+### Configuration Only
+
+Already possess the necessary packages? Deploy the configurations without the package and repository installation process:
 
 ```bash
 ./install.sh everblush
 ```
 
-**Change Thy Theme**
+### Change Thy Theme
 
 ```bash
 ~/.config/themes/picker.sh
@@ -124,15 +136,16 @@ Available themes: `apricity`, `viridescent`, `everblush`, and `rubescent`.
 
 ## ⚜️ A Word of Caution
 
-- Arch Linux and X11 are required by the current installation scripts.
-- The full installer modifies `/etc/pacman.conf` and may install graphics drivers.
-- Existing matching configurations are backed up before deployment.
-- Failed package operations are retried indefinitely. Inspect the installer before proceeding.
-- Enabling BlackArch does not install its entire collection of tools.
+- Arch Linux and X11 are required.
+- Full installation modifies `/etc/pacman.conf` and may install graphics drivers.
+- Matching existing `~/.config` entries are backed up before deployment.
+- Home dotfiles such as `.bashrc`, `.bash_profile`, `.xinitrc`, and `.Xresources` may be overwritten without backup. An existing `.gitconfig` is left untouched.
+- Failed package operations are retried indefinitely. Manual interruption may be necessary.
+- BlackArch repository integration does not install its entire collection of tools.
 
 Prudence, as ever, is a virtue. Review `install.sh` before granting it administrative privileges.
 
-## 📖 Repository Structure
+## 🗂️ Repository Structure
 
 ```text
 Opulentissima/
@@ -148,7 +161,7 @@ Opulentissima/
 └── README.md
 ```
 
-## 🎩 The Patron
+## 🕯️ The Patron
 
 <div align="center">
 
