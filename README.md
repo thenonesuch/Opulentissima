@@ -2,65 +2,86 @@
 
 # 🎩 Opulentissima
 
-## *As Curated by a Gentleman of Questionable Sanity*
+## *An Arch Linux BSPWM Desktop, Dressed for Four Seasons*
 
-### Four themes. Five hundred wallpapers. One installer with absolutely no patience for failure.
+Four themes. One X11 desktop. A collection of dotfiles and scripts that make the whole estate change its clothes at once.
 
-![Arch](https://img.shields.io/badge/Arch-Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
-![BSPWM](https://img.shields.io/badge/Window%20Manager-BSPWM-2E3440?style=for-the-badge)
+![Arch Linux](https://img.shields.io/badge/Arch%20Linux-supported-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
+![BSPWM](https://img.shields.io/badge/Window%20Manager-bspwm-2E3440?style=for-the-badge)
+![X11](https://img.shields.io/badge/Display%20Server-X11-5B8C5A?style=for-the-badge)
 ![Shell](https://img.shields.io/badge/Shell-Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)
-![Dandy](https://img.shields.io/badge/Dandy-Excessively%20So-C9A227?style=for-the-badge)
 
-*A bspwm rice that dresses well, judges you quietly, and still loads faster than your excuses.*
+*A carefully arranged desktop for people who believe even a window manager ought to have some manners.*
 
 </div>
 
 ---
 
-## 📜 What Is This?
+## What Is Opulentissima?
 
-A bspwm desktop for Arch Linux with four interchangeable themes. One command repaints everything at once: window borders, bar, launcher, notifications, terminal, browser, GTK, icons, and cursor. No stragglers, no mismatched socks.
+Opulentissima is an Arch Linux dotfiles and desktop-configuration project built around **bspwm on X11**. It brings together a window manager, keyboard shortcuts, terminal and application settings, shell configuration, launchers, notifications, wallpapers, and themed appearance files.
 
-Built for:
+The project includes four coordinated themes. The theme switcher updates the relevant configuration links and appearance settings for bspwm, Kitty, Rofi, jgmenu, Dunst, qutebrowser, GTK, the cursor, icons, Neovim, and the wallpaper.
 
-- **🛡️ Cybersecurity** — BlackArch is set up automatically, the whole arsenal one `pacman -S` away, and the desktop stays light enough to leave every cycle to your tools.
-- **💻 Programming** — Neovim, Kitty, Ghostty, and qutebrowser, all themed to match. Zoxide, McFly, Carapace, and Starship in the shell.
-- **🪞 Dandies** — people who think a desktop, like a waistcoat, should change with the season.
-- **🐧 Arch enjoyers** — who reinstall for sport and are tired of rebuilding the same rice by hand.
+It is intended for users who want a ready-to-customise desktop rather than a general-purpose installer for every Linux distribution.
 
-Just want a desktop that works and looks good doing it? Also welcome. No gatekeeping, just better dressed.
+## Themes
 
-## 🌿 The Four Themes
-
-| 🎨 Theme | 🕯️ Character | 🖼️ Icons | 🖱️ Cursor |
+| Theme | Character | Icon theme | Cursor theme |
 | --- | --- | --- | --- |
-| **Apricity** | The warmth of winter sunlight | Gruvbox-Plus-Dark | apricity |
-| **Viridescent** | Green, becoming greener | viridescent-i | viridescent |
-| **Everblush** | A blush that never fades | BeautyLine | everblush |
-| **Rubescent** | Reddening, dramatically | rubescent-i | rubescent |
+| **Apricity** | Warm, muted tones | Gruvbox-Plus-Dark | apricity |
+| **Viridescent** | Deep greens | viridescent-i | viridescent |
+| **Everblush** | Soft green and dark tones | BeautyLine | everblush |
+| **Rubescent** | Crimson accents | rubescent-i | rubescent |
 
-```bash
-~/.config/themes/picker.sh             # rofi picker, with previews
-~/.config/themes/switch.sh apricity    # direct, for the decisive
-```
+Switch themes from the Rofi picker:
 
-## 🖼️ Screenshots
+~~~bash
+~/.config/themes/picker.sh
+~~~
 
-| 🎨 Theme Picker | 🌆 Wallpaper Picker |
+Or select one directly:
+
+~~~bash
+~/.config/themes/switch.sh apricity
+~~~
+
+Replace **apricity** with **viridescent**, **everblush**, or **rubescent**.
+
+## Desktop Components
+
+| Area | Components |
 | --- | --- |
-| ![Theme widget](asset/theme-widget.png) | ![Wallpaper widget](asset/walpapper-widget.png) |
+| Window management | bspwm, sxhkd |
+| Compositor and desktop settings | picom, xsettingsd |
+| Application launchers and menus | Rofi, jgmenu |
+| Notifications | Dunst |
+| Terminals | Kitty, Ghostty |
+| Browser and editor | qutebrowser, Neovim |
+| Shell and prompt | Bash, Starship, zoxide, McFly, Carapace, pay-respects, thefuck |
+| File management | Thunar, udiskie, file-roller |
+| Media and images | mpv, pavucontrol, nsxiv |
+| Clipboard and screenshots | clipcat, xclip, xsel, maim |
+| Wallpaper | Nitrogen and a custom wallpaper picker |
+| Appearance | GTK settings, icon themes, cursor themes, fonts, and theme-specific wallpapers |
 
-*Yes, the widgets match the theme too. We checked. Twice.*
+The repository also contains a BlackArch application-menu script. The package-install mode can enable the BlackArch repository, but **it does not install every package in the BlackArch collection**.
 
-The launcher, rubescent edition. The other three themes have their own.
+## Screenshots
+
+| Theme picker | Wallpaper picker |
+| --- | --- |
+| ![Theme picker](asset/theme-widget.png) | ![Wallpaper picker](asset/walpapper-widget.png) |
+
+**Rofi — Rubescent**
 
 <div align="center">
 
-![Rofi, rubescent edition](asset/rofi-rubescent.png)
+![Rofi Rubescent](asset/rofi-rubescent.png)
 
 </div>
 
-The BlackArch menu: hundreds of tools behind one launcher, no terminal archaeology required.
+**BlackArch application menu**
 
 <div align="center">
 
@@ -68,90 +89,116 @@ The BlackArch menu: hundreds of tools behind one launcher, no terminal archaeolo
 
 </div>
 
-## 🧰 What's Inside
+## Repository Structure
 
-| 🏰 Department | 👑 Servants |
+| Path | Purpose |
 | --- | --- |
-| **Window management** | bspwm, sxhkd, picom, jgmenu, xsettingsd |
-| **Launcher & notifications** | rofi, dunst |
-| **Terminal & browser** | kitty, ghostty, qutebrowser, neovim |
-| **Shell** | starship, eza, zoxide, mcfly, thefuck, carapace, pay-respects, yazi, fastfetch, htop |
-| **Files & media** | thunar, udiskie, file-roller, tumbler, nsxiv, mpv, pavucontrol |
-| **Clipboard & screenshots** | clipcat, maim, xclip, xsel |
-| **Fonts** | JetBrains Mono, Fira Code, Cascadia, Iosevka (all Nerd); Noto CJK, Source Han, IPA, WQY; Libertinus, STIX |
-| **Repositories** | Chaotic-AUR and BlackArch, added automatically |
-| **AUR helpers** | paru and yay, from Chaotic |
-| **Wallpapers** | 500 anime wallpapers from Wallhaven's monthly toplist |
+| **Config/** | Application and desktop configuration files copied into **~/.config/**. |
+| **Home/** | User-level dotfiles, such as Bash and X11 session configuration. |
+| **Local/share/** | Local user assets, including icon themes, copied into **~/.local/share/**. |
+| **asset/** | Screenshots used in this README. |
+| **install.sh** | Installer for package setup and/or dotfile deployment. |
+| **packages.txt, repo.txt, aur.txt** | Package inventory/reference lists. The installer currently defines its package arrays directly in **install.sh**. |
 
-## 🗂️ Repo Layout
+## Installation
 
-1. **Config/** — everything that goes to `~/.config`
-2. **Home/** — `.bashrc`, `.xinitrc`, `.Xresources`, and friends
-3. **Local/share/** — icons, including the 621-piece viridescent-i
-4. **asset/** — screenshots for this README
-5. **install.sh** — the installer. Sarcastic, tireless, Victorian.
-6. **README.md** — you're reading it. Good taste.
+### Requirements
 
-## 👑 Installation
+- Arch Linux.
+- An internet connection.
+- A user account with working sudo access.
+- An X11-capable system.
 
-You need a fresh Arch Linux and an internet connection.
+Clone the repository:
 
-```bash
-git clone https://github.com/thenonesuch/Bspwm.git
-cd Bspwm
+~~~bash
+git clone https://github.com/thenonesuch/Opulentissima.git
+cd Opulentissima
+~~~
+
+### Install packages and deploy the configuration
+
+Run the installer with the **--packages** option and choose a theme:
+
+~~~bash
 ./install.sh --packages rubescent
-```
+~~~
 
-What it does, in order:
+The installer performs these tasks:
 
-1. 🔐 Asks for your sudo password once and keeps it warm.
-2. 🏰 Adds Chaotic-AUR and BlackArch to `/etc/pacman.conf`.
-3. 🦜 Installs paru and yay.
-4. 🎮 Asks about your GPU: `1` NVIDIA 580xx, `2` Intel, `3` AMD. Combine with commas (`1,2`) for hybrid setups.
-5. 🐧 Detects your kernel (`linux`, `linux-zen`, `linux-lts`, `linux-hardened`, `linux-rt`) and installs matching headers before any DKMS driver builds.
-6. 📦 Installs packages one by one with `--needed --noconfirm`, skipping what you already have.
-7. 🦜 Installs AUR packages through paru.
-8. 🗄️ Backs up your old configs to a timestamped folder. We're not barbarians.
-9. 📂 Copies all configs with `cp -rv`. Yes, all 621 icons. Enjoy the scroll.
-10. 🔑 Sets executable permissions and creates symlinks.
-11. 🎨 Applies your chosen theme, icons and cursor included.
-12. 🖼️ Downloads 500 wallpapers to `~/Pictures/Wallpapers`.
+1. Requests sudo access.
+2. Adds the Chaotic-AUR and BlackArch repositories if they are not already configured.
+3. Installs **paru** and **yay**.
+4. Asks which graphics hardware is present: NVIDIA 580xx, Intel, and/or AMD. Multiple choices can be entered as comma-separated values, such as **1,2**.
+5. Installs the selected graphics packages and, for NVIDIA DKMS, checks for matching kernel headers.
+6. Installs the package arrays defined in **install.sh**.
+7. Backs up existing **~/.config** entries corresponding to the repository's **Config/** directories.
+8. Copies the configuration files, local assets, and selected home dotfiles.
+9. Creates the qutebrowser configuration symlink and applies the selected theme.
+10. Requests anime wallpapers from Wallhaven's monthly toplist, using pages 1–21 and a minimum resolution of 1920×1080. Existing files in **~/Pictures/Wallpapers** are skipped.
 
-> 💀 **If something fails**, the installer runs `pacman -Syy` and retries. Forever. Mirror down, database corrupted, connection dead: it persists. Ctrl+C is your only escape, and it will judge you for it.
+The actual wallpaper count depends on the results returned by Wallhaven and successful downloads; the script does not guarantee an exact total.
 
-Just refreshing configs and wallpapers, no packages:
+### Deploy configuration without package installation
 
-```bash
+To copy the configuration and apply a theme without running the package/repository setup:
+
+~~~bash
 ./install.sh everblush
-```
+~~~
 
-## ❓ FAQ
+This mode still performs the configuration deployment and wallpaper-fetching steps.
 
-**Must I use Arch?**
-Yes. This is a tailored suit, not a poncho.
+### Change the theme later
 
-**My GPU is both Intel and NVIDIA?**
-Answer `1,2` at the prompt.
+Use the picker:
 
-**The installer looks stuck, retrying?**
-It's not stuck, it's devoted. Check your connection, or Ctrl+C, fix the offending package, and run it again. Installed packages and downloaded wallpapers are kept.
+~~~bash
+~/.config/themes/picker.sh
+~~~
 
-**Why does the installer talk like that?**
-A progress bar is forgettable. Being politely mocked by a Victorian valet for twenty minutes is an experience. You'll watch. That's the point.
+Or call the switcher directly:
 
-**Where did Hidamari go?**
-It errored. It has been dismissed. We don't talk about it.
+~~~bash
+~/.config/themes/switch.sh viridescent
+~~~
 
-## 🕯️ Final Word
+Available names: **apricity**, **viridescent**, **everblush**, and **rubescent**.
 
-This repo is never finished. A colour refined here, a script sharpened there, a widget re-dressed because Tuesday demanded it. Come back in a month and it'll be handsomer. Come back in a year and it may be unrecognisable, but somehow more itself.
+## Important Notes
 
-Fork it. Wear it. Make it yours.
+- **Arch Linux only:** the installer uses pacman, paru, and Arch-specific repository configuration. Other distributions are not supported by the current script.
+- **Review before running:** package mode changes **/etc/pacman.conf**, installs system packages, and may install graphics drivers. Read **install.sh** before executing it.
+- **Backup scope:** the installer backs up matching existing entries under **~/.config**. It does not create a complete backup of your home directory or **~/.local/share**. The **.bashrc**, **.bash_profile**, **.xinitrc**, and **.Xresources** files are copied to your home directory; an existing **.gitconfig** is left untouched.
+- **Package retry behaviour:** failed package operations are retried indefinitely, with a pacman database refresh between attempts. Stop the installer with **Ctrl+C** if the underlying issue needs manual attention.
+- **Repository manifests:** **packages.txt**, **repo.txt**, and **aur.txt** are present as reference lists. The active package arrays are currently maintained inside **install.sh**; the lists are not loaded by that script.
 
-*Installed with contempt for your time, and love for your desktop.* 🎩
+## FAQ
+
+**Does it work on distributions other than Arch Linux?**
+
+Not with the current installer. It relies on Arch-specific package and repository tools.
+
+**Does enabling BlackArch install its entire tool collection?**
+
+No. The installer configures the BlackArch repository. It installs only the packages explicitly requested by its own package arrays and hardware selection.
+
+**Can I change the theme without reinstalling packages?**
+
+Yes. Use the theme picker or call **switch.sh** with one of the four theme names.
+
+**Why does package installation keep retrying?**
+
+The installer is written to retry failed package commands indefinitely. Check the network, repository configuration, mirrors, and the failing package; then interrupt the script if necessary.
+
+## License
+
+See [LICENSE](LICENSE) for the project's license.
 
 <div align="center">
 
-**[thenonesuch](https://github.com/thenonesuch)** · *est. whenever the rice began*
+**[thenonesuch](https://github.com/thenonesuch)**
+
+*Opulentissima — a desktop arranged with a certain degree of ceremony.*
 
 </div>
